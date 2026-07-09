@@ -418,9 +418,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "DevicePersonalizationPrebuiltPixel2024-playstore_aiai_20250306.00_RC10",
+    name: "DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/DevicePersonalizationPrebuiltPixel2024-playstore_aiai_20250306.00_RC10/DevicePersonalizationPrebuiltPixel2024-playstore_aiai_20250306.00_RC10.apk",
+    apk: "proprietary/product/priv-app/DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10/DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     preprocessed: true,
     presigned: true,
