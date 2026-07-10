@@ -8,6 +8,30 @@ soong_namespace {
 }
 
 cc_prebuilt_library_shared {
+    name: "libprotobuf-cpp-lite-6.33.5",
+    owner: "pixel/gms",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system/lib64/libprotobuf-cpp-lite-6.33.5.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libpowerstatshaldataprovider",
     owner: "pixel/gms",
     strip: {
@@ -23,7 +47,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "liblog",
                 "libnativehelper",
-                "libprotobuf-cpp-lite",
+                "libprotobuf-cpp-lite-6.33.5",
                 "libutils",
                 "libbinder_ndk",
                 "android.hardware.power.stats-V1-ndk",
@@ -46,6 +70,15 @@ prebuilt_apex {
     owner: "pixel/gms",
     src: "proprietary/system/apex/com.google.android.extservices.apex",
     filename: "com.google.android.extservices.apex",
+}
+
+prebuilt_apex {
+    name: "com.google.android.gmssystem.prodvic",
+    apps: ["PrebuiltGmsCoreVic"],
+    product_specific: true,
+    owner: "pixel/gms",
+    src: "proprietary/system/apex/com.google.android.gmssystem.prodvic.apex",
+    filename: "com.google.android.gmssystem.prodvic.apex",
 }
 
 android_app_import {
@@ -158,9 +191,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "DevicePolicyPrebuilt-v10334460",
+    name: "DevicePolicyPrebuilt-v10572820",
     owner: "pixel/gms",
-    apk: "proprietary/product/app/DevicePolicyPrebuilt-v10334460/DevicePolicyPrebuilt-v10334460.apk",
+    apk: "proprietary/product/app/DevicePolicyPrebuilt-v10572820/DevicePolicyPrebuilt-v10572820.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -312,9 +345,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "SoundAmplifierPrebuilt_v4.8.758106410",
+    name: "SoundAmplifierPrebuilt_v4.91.886631805",
     owner: "pixel/gms",
-    apk: "proprietary/product/app/SoundAmplifierPrebuilt_v4.8.758106410/SoundAmplifierPrebuilt_v4.8.758106410.apk",
+    apk: "proprietary/product/app/SoundAmplifierPrebuilt_v4.91.886631805/SoundAmplifierPrebuilt_v4.91.886631805.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -324,9 +357,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "SwitchAccessPrebuilt_1.16.0.726766860",
+    name: "SwitchAccessPrebuilt_1.17.0.877181440",
     owner: "pixel/gms",
-    apk: "proprietary/product/app/SwitchAccessPrebuilt_1.16.0.726766860/SwitchAccessPrebuilt_1.16.0.726766860.apk",
+    apk: "proprietary/product/app/SwitchAccessPrebuilt_1.17.0.877181440/SwitchAccessPrebuilt_1.17.0.877181440.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     preprocessed: true,
     presigned: true,
@@ -404,10 +437,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02",
+    name: "DeviceIntelligenceNetworkPrebuiltAstrea",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk",
-    optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
+    apk: "proprietary/product/priv-app/DeviceIntelligenceNetworkPrebuiltAstrea/DeviceIntelligenceNetworkPrebuiltAstrea.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -418,10 +450,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10",
+    name: "DevicePersonalizationAiAiPrebuiltPixel2025",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10/DevicePersonalizationPrebuiltPixel2025-playstore_aiai_20250306.00_RC10.apk",
-    optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
+    apk: "proprietary/product/priv-app/DevicePersonalizationAiAiPrebuiltPixel2025/DevicePersonalizationAiAiPrebuiltPixel2025.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -446,25 +477,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "GoogleOneTimeInitializer",
+    name: "GoogleRestorePrebuilt-v1007163",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk",
-    overrides: [
-        "OneTimeInitializer",
-    ],
-    preprocessed: true,
-    presigned: true,
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    product_specific: true,
-}
-
-android_app_import {
-    name: "GoogleRestorePrebuilt-v842048",
-    owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/GoogleRestorePrebuilt-v842048/GoogleRestorePrebuilt-v842048.apk",
+    apk: "proprietary/product/priv-app/GoogleRestorePrebuilt-v1007163/GoogleRestorePrebuilt-v1007163.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     preprocessed: true,
     presigned: true,
@@ -503,9 +518,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "PrebuiltDeskClockGoogle_76007351",
+    name: "PrebuiltDeskClockGoogle_76042511",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/PrebuiltDeskClockGoogle_76007351/PrebuiltDeskClockGoogle_76007351.apk",
+    apk: "proprietary/product/priv-app/PrebuiltDeskClockGoogle_76042511/PrebuiltDeskClockGoogle_76042511.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     overrides: [
         "DeskClock",
@@ -689,20 +704,6 @@ android_app_import {
 }
 
 android_app_import {
-    name: "PrebuiltGmsCoreVic",
-    owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/PrebuiltGmsCoreVic/PrebuiltGmsCoreVic.apk",
-    optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
-    preprocessed: true,
-    presigned: true,
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    product_specific: true,
-}
-
-android_app_import {
     name: "SafetyHubPrebuilt",
     owner: "pixel/gms",
     apk: "proprietary/product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk",
@@ -720,9 +721,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "ScribePrebuilt_v8.4.773573318",
+    name: "ScribePrebuilt_v8.7.880674799",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/ScribePrebuilt_v8.4.773573318/ScribePrebuilt_v8.4.773573318.apk",
+    apk: "proprietary/product/priv-app/ScribePrebuilt_v8.7.880674799/ScribePrebuilt_v8.7.880674799.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -761,9 +762,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "SetupWizardPrebuilt_v811313066",
+    name: "SetupWizardPrebuilt_versioned",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/SetupWizardPrebuilt_v811313066/SetupWizardPrebuilt_v811313066.apk",
+    apk: "proprietary/product/priv-app/SetupWizardPrebuilt_versioned/SetupWizardPrebuilt_versioned.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     overrides: [
         "Provision",
@@ -859,9 +860,9 @@ android_app_import {
 }
 
 android_app_import {
-    name: "SetupWizardPixelPrebuilt_v802960446",
+    name: "SetupWizardPixelPrebuilt_versioned",
     owner: "pixel/gms",
-    apk: "proprietary/system_ext/priv-app/SetupWizardPixelPrebuilt_v802960446/SetupWizardPixelPrebuilt_v802960446.apk",
+    apk: "proprietary/system_ext/priv-app/SetupWizardPixelPrebuilt_versioned/SetupWizardPixelPrebuilt_versioned.apk",
     optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
     overrides: [
         "LineageSetupWizard",
@@ -947,9 +948,9 @@ dex_import {
 }
 
 android_app_import {
-    name: "AICorePrebuilt-aicore_20250130.00_RC01",
+    name: "AICorePrebuilt-aicore_20260302.01_RC00",
     owner: "pixel/gms",
-    apk: "proprietary/product/priv-app/AICorePrebuilt-aicore_20250130.00_RC01/AICorePrebuilt-aicore_20250130.00_RC01.apk",
+    apk: "proprietary/product/priv-app/AICorePrebuilt-aicore_20260302.01_RC00/AICorePrebuilt-aicore_20260302.01_RC00.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
