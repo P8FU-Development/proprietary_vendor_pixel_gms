@@ -121,7 +121,6 @@ PRODUCT_COPY_FILES += \
     vendor/pixel/gms/common/proprietary/system_ext/etc/permissions/privapp-permissions-google-se.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-google-se.xml
 
 PRODUCT_PACKAGES += \
-    libprotobuf-cpp-lite-6.33.5 \
     com.google.android.extservices \
     com.google.android.gmssystem.prodvic \
     GoogleExtShared \

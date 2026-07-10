@@ -8,30 +8,6 @@ soong_namespace {
 }
 
 cc_prebuilt_library_shared {
-    name: "libprotobuf-cpp-lite-6.33.5",
-    owner: "pixel/gms",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libprotobuf-cpp-lite-6.33.5.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libpowerstatshaldataprovider",
     owner: "pixel/gms",
     strip: {
@@ -47,7 +23,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "liblog",
                 "libnativehelper",
-                "libprotobuf-cpp-lite-6.33.5",
+                "libprotobuf-cpp-lite",
                 "libutils",
                 "libbinder_ndk",
                 "android.hardware.power.stats-V1-ndk",
