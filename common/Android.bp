@@ -39,6 +39,15 @@ cc_prebuilt_library_shared {
     system_ext_specific: true,
 }
 
+prebuilt_apex {
+    name: "com.google.android.extservices",
+    overrides: ["com.android.extservices"],
+    apps: ["GoogleExtServices"],
+    owner: "pixel/gms",
+    src: "proprietary/system/apex/com.google.android.extservices.apex",
+    filename: "com.google.android.extservices.apex",
+}
+
 android_app_import {
     name: "GoogleExtShared",
     owner: "pixel/gms",
@@ -73,21 +82,6 @@ android_app_import {
     apk: "proprietary/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk",
     overrides: [
         "DocumentsUI",
-    ],
-    preprocessed: true,
-    presigned: true,
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-}
-
-android_app_import {
-    name: "GoogleExtServices",
-    owner: "pixel/gms",
-    apk: "proprietary/system/priv-app/GoogleExtServices/GoogleExtServices.apk",
-    overrides: [
-        "ExtServices",
     ],
     preprocessed: true,
     presigned: true,
