@@ -267,6 +267,9 @@ android_app_import {
     name: "ModuleMetadataGoogle",
     owner: "pixel/gms",
     apk: "proprietary/product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk",
+    overrides: [
+        "ModuleMetadata",
+    ],
     preprocessed: true,
     presigned: true,
     dex_preopt: {
