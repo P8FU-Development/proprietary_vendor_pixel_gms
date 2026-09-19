@@ -125,23 +125,16 @@ PRODUCT_PACKAGES += \
     com.google.android.gmssystem.prodvic \
     GoogleExtShared \
     GooglePrintRecommendationService \
-    DocumentsUIGoogle \
     TagGoogle \
     CalculatorGooglePrebuilt_85006267 \
-    CalendarGooglePrebuilt \
     Chrome-Stub \
     DevicePolicyPrebuilt-v10572820 \
     GoogleContacts \
     GoogleTTS \
     LatinIMEGooglePrebuilt \
     LocationHistoryPrebuilt \
-    Maps \
     MarkupGoogle_v2 \
     ModuleMetadataGoogle \
-    NgaResources \
-    Photos \
-    PrebuiltGmail \
-    SoundAmplifierPrebuilt_v4.91.886631805 \
     SwitchAccessPrebuilt_1.17.0.877181440 \
     TrichromeLibrary-Stub \
     WebViewGoogle-Stub \
@@ -150,7 +143,6 @@ PRODUCT_PACKAGES += \
     ConfigUpdater \
     DeviceIntelligenceNetworkPrebuiltAstrea \
     DevicePersonalizationAiAiPrebuiltPixel2025 \
-    FilesPrebuilt \
     GoogleRestorePrebuilt-v1007163 \
     PartnerSetupPrebuilt \
     Phonesky \
@@ -167,8 +159,6 @@ PRODUCT_PACKAGES += \
     MlkitBarcodeUIPrebuilt \
     TfliteDynamitePrebuilt \
     VisionBarcodePrebuilt \
-    SafetyHubPrebuilt \
-    ScribePrebuilt_v8.7.880674799 \
     SearchSelectorPrebuilt \
     SettingsIntelligenceGooglePrebuilt \
     SetupWizardPrebuilt_versioned \
@@ -179,25 +169,6 @@ PRODUCT_PACKAGES += \
     Flipendo \
     GoogleServicesFramework \
     SetupWizardPixelPrebuilt_versioned \
-    StorageManagerGoogle \
     TurboAdapter
 
-ifneq ($(WITH_GMS_COMMS_SUITE),false)
-
-PRODUCT_COPY_FILES += \
-    vendor/pixel/gms/common/proprietary/product/etc/permissions/com.google.android.dialer.support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.dialer.support.xml
-
-PRODUCT_PACKAGES += \
-    GoogleDialer \
-    PrebuiltBugle \
-    com.google.android.dialer.support
-
-endif
-
-ifeq ($(WITH_GMS_AICORE),true)
-
-PRODUCT_PACKAGES += \
-    AICorePrebuilt-aicore_20260302.01_RC00
-
-endif
 include vendor/pixel/gms/common/overlays.mk
