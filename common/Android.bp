@@ -255,6 +255,9 @@ android_app_import {
     name: "MarkupGoogle_v2",
     owner: "pixel/gms",
     apk: "proprietary/product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk",
+    overrides: [
+        "Canvas",
+    ],
     preprocessed: true,
     presigned: true,
     dex_preopt: {
