@@ -169,6 +169,35 @@ PRODUCT_PACKAGES += \
     Flipendo \
     GoogleServicesFramework \
     SetupWizardPixelPrebuilt_versioned \
-    TurboAdapter
+    TurboAdapter \
+    DocumentsUIGoogle \
+    CalendarGooglePrebuilt \
+    NgaResources \
+    Photos \
+    PrebuiltGmail \
+    SoundAmplifierPrebuilt_v4.91.886631805 \
+    FilesPrebuilt \
+    SafetyHubPrebuilt \
+    ScribePrebuilt_v8.7.880674799 \
+    StorageManagerGoogle
+
+ifneq ($(WITH_GMS_COMMS_SUITE),false)
+
+PRODUCT_COPY_FILES += \
+    vendor/pixel/gms/common/proprietary/product/etc/permissions/com.google.android.dialer.support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.dialer.support.xml
+
+PRODUCT_PACKAGES += \
+    GoogleDialer \
+    PrebuiltBugle \
+    com.google.android.dialer.support
+
+endif
+
+ifeq ($(WITH_GMS_AICORE),true)
+
+PRODUCT_PACKAGES += \
+    AICorePrebuilt-aicore_20260302.01_RC00
+
+endif
 
 include vendor/pixel/gms/common/overlays.mk

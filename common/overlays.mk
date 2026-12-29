@@ -12,4 +12,7 @@ PRODUCT_PACKAGES += \
     SettingsOverlay_GMS \
     SettingsProviderOverlay_GMS \
     SystemUIGXOverlay_GMS \
-    SystemUIOverlay_GMS
+    SystemUIOverlay_GMS \
+    PixelDocumentsUIGoogleOverlay_GMS \
+    TeleServiceOverlay_GMS \
+    TelecomOverlay_GMS
